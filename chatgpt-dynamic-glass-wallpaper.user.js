@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ChatGPT Dynamic Glass Wallpaper
 // @namespace    chatgpt-wallpaper
-// @version      1.9.22
+// @version      1.9.23
 // @description  ChatGPT local image or video wallpaper
 // @match        https://chatgpt.com/*
 // @run-at       document-idle
@@ -3499,6 +3499,29 @@ ${utilityRow} {
 }
 ${utilityRim} {
     border-color: transparent !important;
+    box-shadow: none !important;
+}
+`;
+    (document.head || document.documentElement).appendChild(style);
+})();
+
+// v1.9.23: the Work transcript moved its bottom scrim into the scroll host.
+// Remove only the overlay paint. Keep its spacer, layout and controls intact.
+(() => {
+    'use strict';
+    const id = 'gpt-wallpaper-transcript-scrim-v1923';
+    if (document.getElementById(id)) return;
+
+    const wallpaper = 'html body:has(> #gpt-image-wallpaper[src^="blob:"], > #gpt-video-wallpaper[src^="blob:"])';
+    const scrim = wallpaper + ' [data-mcp-app-scroll-host] > div.pointer-events-none.absolute.inset-x-0.bottom-0.z-20:not([role], [tabindex], [contenteditable])';
+    const style = document.createElement('style');
+    style.id = id;
+    style.textContent = `
+${scrim},
+${scrim}::before,
+${scrim}::after {
+    background-color: transparent !important;
+    background-image: none !important;
     box-shadow: none !important;
 }
 `;
