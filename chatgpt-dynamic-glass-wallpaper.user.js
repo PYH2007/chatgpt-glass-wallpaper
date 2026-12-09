@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ChatGPT Dynamic Glass Wallpaper
 // @namespace    chatgpt-wallpaper
-// @version      1.9.23
+// @version      1.9.24
 // @description  ChatGPT local image or video wallpaper
 // @match        https://chatgpt.com/*
 // @run-at       document-idle
@@ -3523,6 +3523,37 @@ ${scrim}::after {
     background-color: transparent !important;
     background-image: none !important;
     box-shadow: none !important;
+}
+`;
+    (document.head || document.documentElement).appendChild(style);
+})();
+
+// v1.9.24: current conversation header fade and page-corner rim.
+(() => {
+    'use strict';
+    const id = 'gpt-wallpaper-web-top-corners-v1924';
+    if (document.getElementById(id)) return;
+    const scope = 'html body:has(> #gpt-image-wallpaper[src^="blob:"], > #gpt-video-wallpaper[src^="blob:"])';
+    const fade = scope + ' [data-app-shell-fade="true"].pointer-events-none';
+    const rim = scope + ' div.pointer-events-none.absolute.inset-y-0.end-0[class~="shadow-(--app-shell-page-surface-shadow)"]';
+    const pane = scope + ' main[data-app-shell-main-surface="browser"]';
+    const style = document.createElement('style');
+    style.id = id;
+    style.textContent = `
+${fade}, ${fade}::before, ${fade}::after {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+${rim} {
+    background: transparent !important;
+    border-color: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+${pane} {
+    --app-shell-main-surface-clip-start-radius: 0px !important;
+    --app-shell-main-surface-clip-end-radius: 0px !important;
 }
 `;
     (document.head || document.documentElement).appendChild(style);
