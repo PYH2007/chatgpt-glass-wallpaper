@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ChatGPT Dynamic Glass Wallpaper
 // @namespace    chatgpt-wallpaper
-// @version      1.9.25
+// @version      1.9.26
 // @description  ChatGPT local image or video wallpaper
 // @match        https://chatgpt.com/*
 // @run-at       document-idle
@@ -3559,7 +3559,7 @@ ${pane} {
     (document.head || document.documentElement).appendChild(style);
 })();
 
-// v1.9.25: Let the wallpaper show through only the Dot header and composer gutter.
+// Dot fullscreen: preserve the wallpaper behind decorative surfaces.
 (() => {
     'use strict';
     const id = 'gpt-wallpaper-dot-edges-v1925';
@@ -3567,6 +3567,8 @@ ${pane} {
     const scope = 'html body[data-gpt-dot-ui]:has(> #gpt-image-wallpaper[src^="blob:"], > #gpt-video-wallpaper[src^="blob:"])';
     const headerPaint = scope + ' main[data-app-shell-main-surface="browser"] div[aria-hidden="true"].pointer-events-none[style*="--orbit-messaging-header"][class*="bg-[image:var(--app-shell-content-fade,"]:empty';
     const composerGutter = scope + ' .messaging-root.messaging-embedded .conversation-footer .composer-wrap';
+    const avatarCard = scope + ' [data-gpt-dot-avatar]';
+    const avatarLabelPaint = avatarCard + ' span[aria-hidden="true"].pointer-events-none.absolute.top-0.bg-surface:empty';
     const style = document.createElement('style');
     style.id = id;
     style.textContent = `
@@ -3575,6 +3577,12 @@ ${headerPaint} {
 }
 ${composerGutter} {
     border-bottom-color: transparent !important;
+}
+${avatarCard} {
+    background-color: rgba(10, 15, 24, .22) !important;
+}
+${avatarLabelPaint} {
+    background-color: rgba(10, 15, 24, .32) !important;
 }
 `;
     (document.head || document.documentElement).appendChild(style);
