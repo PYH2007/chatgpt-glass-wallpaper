@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ChatGPT Dynamic Glass Wallpaper
 // @namespace    chatgpt-wallpaper
-// @version      1.9.26
+// @version      1.9.27
 // @description  ChatGPT local image or video wallpaper
 // @match        https://chatgpt.com/*
 // @run-at       document-idle
@@ -3579,10 +3579,16 @@ ${composerGutter} {
     border-bottom-color: transparent !important;
 }
 ${avatarCard} {
-    background-color: rgba(10, 15, 24, .22) !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
 }
 ${avatarLabelPaint} {
-    background-color: rgba(10, 15, 24, .32) !important;
+    background-color: transparent !important;
+    background-image: radial-gradient(ellipse, rgba(10, 15, 24, .34) 0%, rgba(10, 15, 24, .15) 58%, transparent 78%) !important;
+    background-size: min(100%, 116px) 100% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    box-shadow: none !important;
 }
 `;
     (document.head || document.documentElement).appendChild(style);
